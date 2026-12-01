@@ -5,7 +5,6 @@
   const DEFAULT_SSO_USER = 'Rifqi Fadhil Abrar';
 
   const RESTRICTED_NAV_MAP = {
-    'prediksi.html': 'Prediksi Traffic Parkiran',
     'laporan.html': 'Laporan & Feedback',
     'profil.html': 'Profil Mahasiswa'
   };
@@ -232,19 +231,19 @@
               ${safeFeatureHtml} memerlukan akun SSO UB
             </h1>
           </div>
-          <div class="guest-gate-icon">
+          <div class="ub-icon-box ub-icon-box--lg">
             <i class="bi bi-lock-fill" aria-hidden="true"></i>
           </div>
         </div>
 
         <p class="page-subtitle mb-0">
-          Mode Tamu hanya mencakup pemantauan slot dan area parkir alternatif. Masuk dengan akun <strong>SSO Universitas Brawijaya</strong> untuk membuka layanan penuh.
+          Mode Tamu mencakup pemantauan slot, area parkir alternatif, dan prediksi traffic. Masuk dengan akun <strong>SSO Universitas Brawijaya</strong> untuk membuka layanan penuh.
         </p>
 
         <div class="guest-gate-grid">
           <div class="guest-gate-item">
-            <i class="bi bi-bar-chart-line text-primary mt-1 flex-shrink-0" aria-hidden="true"></i>
-            <span><strong>Prediksi Traffic</strong> jam padat per fakultas.</span>
+            <i class="bi bi-sliders text-primary mt-1 flex-shrink-0" aria-hidden="true"></i>
+            <span><strong>Pengaturan Dashboard</strong> area favorit &amp; aplikasi navigasi.</span>
           </div>
           <div class="guest-gate-item">
             <i class="bi bi-flag text-primary mt-1 flex-shrink-0" aria-hidden="true"></i>

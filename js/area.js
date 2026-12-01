@@ -122,7 +122,7 @@ window.bukaDetailArea = function (nama, total, sisa, status) {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-  const filterPills = document.querySelectorAll('.filter-pill');
+  const filterPills = document.querySelectorAll('.ub-pill[data-filter]');
   const areaCardCols = document.querySelectorAll('.area-card-col');
   const areaCountLabel = document.getElementById('areaCountLabel');
   const areaCardsContainer = document.getElementById('areaCardsContainer');

@@ -1,12 +1,3 @@
-.profile-user-card {
-  background-color: var(--primary-navy);
-  border-radius: var(--radius-lg);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: var(--shadow-flat);
-  padding: 2.25rem 2rem;
-  color: #FFFFFF;
-}
-
 .profile-avatar-circle {
   width: 66px;
   height: 66px;
@@ -73,14 +64,6 @@
   transform: scale(0.97);
 }
 
-.profile-menu-card {
-  background-color: var(--bg-surface);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-flat);
-  border: 1px solid var(--border-subtle);
-  overflow: hidden;
-}
-
 .profile-menu-row {
   display: flex;
   align-items: center;
@@ -116,20 +99,7 @@
   color: var(--btn-blue);
 }
 
-.profile-menu-icon-box {
-  width: 46px;
-  height: 46px;
-  border-radius: var(--radius-md);
-  background-color: #EFF4FE;
-  color: var(--btn-blue);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: transform 140ms var(--ease-out);
-}
-
-.profile-menu-row:hover .profile-menu-icon-box {
+.profile-menu-row:hover .ub-icon-box {
   transform: scale(1.04);
 }
 
@@ -154,7 +124,6 @@
 }
 
 @media (max-width: 767.98px) {
-  .btn-profile-logout,
   .profile-menu-row {
     min-height: 44px;
   }

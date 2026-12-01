@@ -15,9 +15,8 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/area.css">
-  <link rel="stylesheet" href="css/guest.css">
 </head>
 <body>
 
@@ -93,10 +92,10 @@
             <i class="bi bi-funnel fs-6"></i>
           </span>
 
-          <button type="button" class="filter-pill active" data-filter="all">Semua</button>
-          <button type="button" class="filter-pill" data-filter="lega">Lega</button>
-          <button type="button" class="filter-pill" data-filter="warning">Hampir penuh</button>
-          <button type="button" class="filter-pill" data-filter="penuh">Penuh</button>
+          <button type="button" class="ub-pill active" data-filter="all">Semua</button>
+          <button type="button" class="ub-pill" data-filter="lega">Lega</button>
+          <button type="button" class="ub-pill" data-filter="warning">Hampir penuh</button>
+          <button type="button" class="ub-pill" data-filter="penuh">Penuh</button>
         </div>
 
         <span class="text-secondary small fw-medium font-mono-data" id="areaCountLabel">5 area ditampilkan</span>
@@ -106,7 +105,7 @@
       <section class="row g-3" id="areaCardsContainer">
 
         <div class="col-12 col-md-6 col-lg-4 area-card-col" data-status="warning">
-          <div class="area-card">
+          <div class="ub-card ub-card--padded-lg ub-card--hover h-100 d-flex flex-column justify-content-between">
             <div>
               <div class="d-flex align-items-center justify-content-between mb-2">
                 <h3 class="section-title">Parkir FILKOM</h3>
@@ -123,14 +122,14 @@
             </div>
 
             <div class="d-flex gap-2">
-              <a href="detail-parkir.html" class="btn-card-detail text-center text-decoration-none">Lihat Detail</a>
-              <a href="alternatif.html" class="btn-card-outline text-center text-decoration-none">Lihat Alternatif</a>
+              <a href="detail-parkir.html" class="ub-btn-primary ub-btn-primary--sm flex-fill">Lihat Detail</a>
+              <a href="alternatif.html" class="ub-btn-outline flex-fill">Lihat Alternatif</a>
             </div>
           </div>
         </div>
 
         <div class="col-12 col-md-6 col-lg-4 area-card-col" data-status="lega">
-          <div class="area-card">
+          <div class="ub-card ub-card--padded-lg ub-card--hover h-100 d-flex flex-column justify-content-between">
             <div>
               <div class="d-flex align-items-center justify-content-between mb-2">
                 <h3 class="section-title">Parkir Fakultas Teknik</h3>
@@ -147,14 +146,14 @@
             </div>
 
             <div class="d-flex gap-2">
-              <button type="button" class="btn-card-detail" data-action="detail" data-area="Parkir Fakultas Teknik" data-total="200" data-sisa="64" data-status="lega">Lihat Detail</button>
-              <button type="button" class="btn-card-outline" data-action="alternatif" data-area="Parkir Fakultas Teknik">Lihat Alternatif</button>
+              <button type="button" class="ub-btn-primary ub-btn-primary--sm flex-fill" data-action="detail" data-area="Parkir Fakultas Teknik" data-total="200" data-sisa="64" data-status="lega">Lihat Detail</button>
+              <button type="button" class="ub-btn-outline flex-fill" data-action="alternatif" data-area="Parkir Fakultas Teknik">Lihat Alternatif</button>
             </div>
           </div>
         </div>
 
         <div class="col-12 col-md-6 col-lg-4 area-card-col" data-status="penuh">
-          <div class="area-card">
+          <div class="ub-card ub-card--padded-lg ub-card--hover h-100 d-flex flex-column justify-content-between">
             <div>
               <div class="d-flex align-items-center justify-content-between mb-2">
                 <h3 class="section-title">Parkir FEB</h3>
@@ -171,14 +170,14 @@
             </div>
 
             <div class="d-flex gap-2">
-              <button type="button" class="btn-card-detail" data-action="detail" data-area="Parkir FEB" data-total="120" data-sisa="0" data-status="penuh">Lihat Detail</button>
-              <button type="button" class="btn-card-outline" data-action="alternatif" data-area="Parkir FEB">Lihat Alternatif</button>
+              <button type="button" class="ub-btn-primary ub-btn-primary--sm flex-fill" data-action="detail" data-area="Parkir FEB" data-total="120" data-sisa="0" data-status="penuh">Lihat Detail</button>
+              <button type="button" class="ub-btn-outline flex-fill" data-action="alternatif" data-area="Parkir FEB">Lihat Alternatif</button>
             </div>
           </div>
         </div>
 
         <div class="col-12 col-md-6 col-lg-4 area-card-col" data-status="lega">
-          <div class="area-card">
+          <div class="ub-card ub-card--padded-lg ub-card--hover h-100 d-flex flex-column justify-content-between">
             <div>
               <div class="d-flex align-items-center justify-content-between mb-2">
                 <h3 class="section-title">Parkir FIA</h3>
@@ -195,14 +194,14 @@
             </div>
 
             <div class="d-flex gap-2">
-              <button type="button" class="btn-card-detail" data-action="detail" data-area="Parkir FIA" data-total="90" data-sisa="38" data-status="lega">Lihat Detail</button>
-              <button type="button" class="btn-card-outline" data-action="alternatif" data-area="Parkir FIA">Lihat Alternatif</button>
+              <button type="button" class="ub-btn-primary ub-btn-primary--sm flex-fill" data-action="detail" data-area="Parkir FIA" data-total="90" data-sisa="38" data-status="lega">Lihat Detail</button>
+              <button type="button" class="ub-btn-outline flex-fill" data-action="alternatif" data-area="Parkir FIA">Lihat Alternatif</button>
             </div>
           </div>
         </div>
 
         <div class="col-12 col-md-6 col-lg-4 area-card-col" data-status="warning">
-          <div class="area-card">
+          <div class="ub-card ub-card--padded-lg ub-card--hover h-100 d-flex flex-column justify-content-between">
             <div>
               <div class="d-flex align-items-center justify-content-between mb-2">
                 <h3 class="section-title">Parkir Fakultas Pertanian</h3>
@@ -219,8 +218,8 @@
             </div>
 
             <div class="d-flex gap-2">
-              <button type="button" class="btn-card-detail" data-action="detail" data-area="Parkir Fakultas Pertanian" data-total="110" data-sisa="5" data-status="warning">Lihat Detail</button>
-              <button type="button" class="btn-card-outline" data-action="alternatif" data-area="Parkir Fakultas Pertanian">Lihat Alternatif</button>
+              <button type="button" class="ub-btn-primary ub-btn-primary--sm flex-fill" data-action="detail" data-area="Parkir Fakultas Pertanian" data-total="110" data-sisa="5" data-status="warning">Lihat Detail</button>
+              <button type="button" class="ub-btn-outline flex-fill" data-action="alternatif" data-area="Parkir Fakultas Pertanian">Lihat Alternatif</button>
             </div>
           </div>
         </div>
