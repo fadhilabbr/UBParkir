@@ -15,11 +15,9 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/prediksi.css">
-  <link rel="stylesheet" href="css/guest.css">
+  <link rel="stylesheet" href="css/global.css">
 </head>
-<body data-requires-sso="true" data-feature-name="Prediksi Traffic Parkiran">
+<body>
 
   <a href="#mainContent" class="skip-link">Lewati ke konten utama</a>
   <div class="dash-backdrop" id="sidebarBackdrop"></div>
@@ -94,28 +92,28 @@
             <div class="mb-4">
               <label class="text-secondary small fw-semibold d-block mb-2">Area parkir</label>
               <div class="d-flex flex-wrap gap-2">
-                <button type="button" class="filter-choice-btn active" data-type="area" data-value="FILKOM">FILKOM</button>
-                <button type="button" class="filter-choice-btn" data-type="area" data-value="Fakultas Teknik">Fakultas Teknik</button>
-                <button type="button" class="filter-choice-btn" data-type="area" data-value="FEB">FEB</button>
+                <button type="button" class="ub-pill ub-pill--sm active" data-type="area" data-value="FILKOM">FILKOM</button>
+                <button type="button" class="ub-pill ub-pill--sm" data-type="area" data-value="Fakultas Teknik">Fakultas Teknik</button>
+                <button type="button" class="ub-pill ub-pill--sm" data-type="area" data-value="FEB">FEB</button>
               </div>
             </div>
 
             <div>
               <label class="text-secondary small fw-semibold d-block mb-2">Rentang waktu (WIB)</label>
               <div class="d-flex flex-wrap gap-2 mb-2">
-                <button type="button" class="filter-choice-btn" data-type="time" data-value="06-08">06–08</button>
-                <button type="button" class="filter-choice-btn active" data-type="time" data-value="08-10">08–10</button>
-                <button type="button" class="filter-choice-btn" data-type="time" data-value="10-12">10–12</button>
-                <button type="button" class="filter-choice-btn" data-type="time" data-value="12-14">12–14</button>
+                <button type="button" class="ub-pill ub-pill--sm" data-type="time" data-value="06-08">06–08</button>
+                <button type="button" class="ub-pill ub-pill--sm active" data-type="time" data-value="08-10">08–10</button>
+                <button type="button" class="ub-pill ub-pill--sm" data-type="time" data-value="10-12">10–12</button>
+                <button type="button" class="ub-pill ub-pill--sm" data-type="time" data-value="12-14">12–14</button>
               </div>
               <div class="d-flex flex-wrap gap-2">
-                <button type="button" class="filter-choice-btn" data-type="time" data-value="14-16">14–16</button>
+                <button type="button" class="ub-pill ub-pill--sm" data-type="time" data-value="14-16">14–16</button>
               </div>
             </div>
 
           </div>
 
-          <div class="prediksi-status-card">
+          <div class="ub-surface-dark ub-surface-dark--hero">
 
             <div class="d-flex align-items-center justify-content-between mb-2">
               <span class="ub-dark-copy" id="prediksiSummaryLabel">Prediksi 08–10 · FILKOM</span>
@@ -140,93 +138,93 @@
         </div>
 
         <div class="col-12 col-lg-8">
-          <div class="prediksi-chart-card">
+          <div class="ub-card ub-card--padded-lg">
 
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
               <h2 class="section-title mb-0">Tingkat keterisian per jam</h2>
               <span class="meta-caption">100% = penuh · batang berwarna = rentang terpilih</span>
             </div>
 
-            <div class="prediksi-chart-container">
+            <div class="ub-chart ub-chart--tall">
 
-              <div class="prediksi-col">
-                <span class="prediksi-val-label font-mono-data tabular-nums">20%</span>
-                <div class="prediksi-bar-wrap">
-                  <div class="prediksi-bar" id="bar-06" style="height: 20%;" data-hour="06" title="06:00 - 20% Terisi"></div>
+              <div class="ub-chart-col">
+                <span class="ub-chart-val font-mono-data tabular-nums">20%</span>
+                <div class="ub-chart-bar-wrap">
+                  <div class="ub-chart-bar" id="bar-06" style="height: 20%;" data-hour="06" title="06:00 - 20% Terisi"></div>
                 </div>
-                <span class="prediksi-time-label font-mono-data">06</span>
+                <span class="ub-chart-time font-mono-data">06</span>
               </div>
 
-              <div class="prediksi-col">
-                <span class="prediksi-val-label font-mono-data tabular-nums">45%</span>
-                <div class="prediksi-bar-wrap">
-                  <div class="prediksi-bar" id="bar-07" style="height: 45%;" data-hour="07" title="07:00 - 45% Terisi"></div>
+              <div class="ub-chart-col">
+                <span class="ub-chart-val font-mono-data tabular-nums">45%</span>
+                <div class="ub-chart-bar-wrap">
+                  <div class="ub-chart-bar" id="bar-07" style="height: 45%;" data-hour="07" title="07:00 - 45% Terisi"></div>
                 </div>
-                <span class="prediksi-time-label font-mono-data">07</span>
+                <span class="ub-chart-time font-mono-data">07</span>
               </div>
 
-              <div class="prediksi-col">
-                <span class="prediksi-val-label font-mono-data tabular-nums">78%</span>
-                <div class="prediksi-bar-wrap">
-                  <div class="prediksi-bar highlight" id="bar-08" style="height: 78%;" data-hour="08" title="08:00 - 78% Terisi"></div>
+              <div class="ub-chart-col">
+                <span class="ub-chart-val font-mono-data tabular-nums">78%</span>
+                <div class="ub-chart-bar-wrap">
+                  <div class="ub-chart-bar highlight" id="bar-08" style="height: 78%;" data-hour="08" title="08:00 - 78% Terisi"></div>
                 </div>
-                <span class="prediksi-time-label font-mono-data">08</span>
+                <span class="ub-chart-time font-mono-data">08</span>
               </div>
 
-              <div class="prediksi-col">
-                <span class="prediksi-val-label font-mono-data tabular-nums">95%</span>
-                <div class="prediksi-bar-wrap">
-                  <div class="prediksi-bar highlight" id="bar-09" style="height: 95%;" data-hour="09" title="09:00 - 95% Terisi (Puncak)"></div>
+              <div class="ub-chart-col">
+                <span class="ub-chart-val font-mono-data tabular-nums">95%</span>
+                <div class="ub-chart-bar-wrap">
+                  <div class="ub-chart-bar highlight" id="bar-09" style="height: 95%;" data-hour="09" title="09:00 - 95% Terisi (Puncak)"></div>
                 </div>
-                <span class="prediksi-time-label font-mono-data">09</span>
+                <span class="ub-chart-time font-mono-data">09</span>
               </div>
 
-              <div class="prediksi-col">
-                <span class="prediksi-val-label font-mono-data tabular-nums">97%</span>
-                <div class="prediksi-bar-wrap">
-                  <div class="prediksi-bar" id="bar-10" style="height: 97%;" data-hour="10" title="10:00 - 97% Terisi"></div>
+              <div class="ub-chart-col">
+                <span class="ub-chart-val font-mono-data tabular-nums">97%</span>
+                <div class="ub-chart-bar-wrap">
+                  <div class="ub-chart-bar" id="bar-10" style="height: 97%;" data-hour="10" title="10:00 - 97% Terisi"></div>
                 </div>
-                <span class="prediksi-time-label font-mono-data">10</span>
+                <span class="ub-chart-time font-mono-data">10</span>
               </div>
 
-              <div class="prediksi-col">
-                <span class="prediksi-val-label font-mono-data tabular-nums">90%</span>
-                <div class="prediksi-bar-wrap">
-                  <div class="prediksi-bar" id="bar-11" style="height: 90%;" data-hour="11" title="11:00 - 90% Terisi"></div>
+              <div class="ub-chart-col">
+                <span class="ub-chart-val font-mono-data tabular-nums">90%</span>
+                <div class="ub-chart-bar-wrap">
+                  <div class="ub-chart-bar" id="bar-11" style="height: 90%;" data-hour="11" title="11:00 - 90% Terisi"></div>
                 </div>
-                <span class="prediksi-time-label font-mono-data">11</span>
+                <span class="ub-chart-time font-mono-data">11</span>
               </div>
 
-              <div class="prediksi-col">
-                <span class="prediksi-val-label font-mono-data tabular-nums">85%</span>
-                <div class="prediksi-bar-wrap">
-                  <div class="prediksi-bar" id="bar-12" style="height: 85%;" data-hour="12" title="12:00 - 85% Terisi"></div>
+              <div class="ub-chart-col">
+                <span class="ub-chart-val font-mono-data tabular-nums">85%</span>
+                <div class="ub-chart-bar-wrap">
+                  <div class="ub-chart-bar" id="bar-12" style="height: 85%;" data-hour="12" title="12:00 - 85% Terisi"></div>
                 </div>
-                <span class="prediksi-time-label font-mono-data">12</span>
+                <span class="ub-chart-time font-mono-data">12</span>
               </div>
 
-              <div class="prediksi-col">
-                <span class="prediksi-val-label font-mono-data tabular-nums">80%</span>
-                <div class="prediksi-bar-wrap">
-                  <div class="prediksi-bar" id="bar-13" style="height: 80%;" data-hour="13" title="13:00 - 80% Terisi"></div>
+              <div class="ub-chart-col">
+                <span class="ub-chart-val font-mono-data tabular-nums">80%</span>
+                <div class="ub-chart-bar-wrap">
+                  <div class="ub-chart-bar" id="bar-13" style="height: 80%;" data-hour="13" title="13:00 - 80% Terisi"></div>
                 </div>
-                <span class="prediksi-time-label font-mono-data">13</span>
+                <span class="ub-chart-time font-mono-data">13</span>
               </div>
 
-              <div class="prediksi-col">
-                <span class="prediksi-val-label font-mono-data tabular-nums">70%</span>
-                <div class="prediksi-bar-wrap">
-                  <div class="prediksi-bar" id="bar-14" style="height: 70%;" data-hour="14" title="14:00 - 70% Terisi"></div>
+              <div class="ub-chart-col">
+                <span class="ub-chart-val font-mono-data tabular-nums">70%</span>
+                <div class="ub-chart-bar-wrap">
+                  <div class="ub-chart-bar" id="bar-14" style="height: 70%;" data-hour="14" title="14:00 - 70% Terisi"></div>
                 </div>
-                <span class="prediksi-time-label font-mono-data">14</span>
+                <span class="ub-chart-time font-mono-data">14</span>
               </div>
 
-              <div class="prediksi-col">
-                <span class="prediksi-val-label font-mono-data tabular-nums">55%</span>
-                <div class="prediksi-bar-wrap">
-                  <div class="prediksi-bar" id="bar-15" style="height: 55%;" data-hour="15" title="15:00 - 55% Terisi"></div>
+              <div class="ub-chart-col">
+                <span class="ub-chart-val font-mono-data tabular-nums">55%</span>
+                <div class="ub-chart-bar-wrap">
+                  <div class="ub-chart-bar" id="bar-15" style="height: 55%;" data-hour="15" title="15:00 - 55% Terisi"></div>
                 </div>
-                <span class="prediksi-time-label font-mono-data">15</span>
+                <span class="ub-chart-time font-mono-data">15</span>
               </div>
 
             </div>

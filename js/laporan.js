@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const incidentPills = document.querySelectorAll('.incident-pill');
+  const incidentPills = document.querySelectorAll('#viewLaporanKejadian .ub-pill[data-category]');
   let selectedIncident = 'Parkir liar';
 
   if (incidentPills.length > 0) {
@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const topicPills = document.querySelectorAll('.topic-pill');
+  const topicPills = document.querySelectorAll('#viewFeedback .ub-pill[data-topic]');
   let selectedTopic = 'Akurasi data';
   if (topicPills.length > 0) {
     topicPills.forEach((pill) => {

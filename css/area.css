@@ -11,93 +11,6 @@
   color: var(--text-primary);
 }
 
-.filter-pill {
-  background: var(--bg-surface);
-  color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 0.45rem 1.05rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 80ms var(--ease-out), border-color 80ms var(--ease-out), color 80ms var(--ease-out), transform 80ms var(--ease-out);
-}
-
-.filter-pill:hover {
-  background: var(--bg-subtle);
-  border-color: var(--border-hover);
-}
-
-.filter-pill:active {
-  transform: scale(0.97);
-}
-
-.filter-pill.active {
-  background-color: var(--primary-navy);
-  color: #FFFFFF;
-  border-color: var(--primary-navy);
-}
-
-.area-card {
-  background: var(--bg-surface);
-  border-radius: var(--radius-lg);
-  padding: 1.4rem 1.5rem 1.25rem;
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-flat);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
-  transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
-}
-
-.area-card:hover {
-  border-color: var(--border-hover);
-  background-color: var(--bg-subtle);
-}
-
-.btn-card-detail {
-  background-color: var(--btn-blue);
-  color: #FFFFFF;
-  border: none;
-  border-radius: var(--radius-md);
-  font-size: 0.86rem;
-  font-weight: 600;
-  padding: 0.65rem 0.9rem;
-  flex: 1;
-  transition: background-color 140ms var(--ease-out), transform 140ms var(--ease-out);
-}
-
-.btn-card-detail:hover {
-  background-color: var(--btn-blue-hover);
-  color: #FFFFFF;
-}
-
-.btn-card-detail:active {
-  transform: scale(0.97);
-}
-
-.btn-card-outline {
-  background-color: var(--bg-surface);
-  color: var(--btn-blue);
-  border: 1.5px solid var(--btn-blue);
-  border-radius: var(--radius-md);
-  font-size: 0.86rem;
-  font-weight: 600;
-  padding: 0.65rem 0.9rem;
-  flex: 1;
-  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out), transform 140ms var(--ease-out);
-}
-
-.btn-card-outline:hover {
-  background-color: #EFF6FF;
-  color: var(--btn-blue-hover);
-}
-
-.btn-card-outline:active {
-  transform: scale(0.97);
-}
-
 .denah-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -153,16 +66,5 @@
 @media (max-width: 991.98px) {
   .denah-grid {
     grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-@media (max-width: 767.98px) {
-  .filter-pill,
-  .btn-card-detail,
-  .btn-card-outline {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
   }
 }
