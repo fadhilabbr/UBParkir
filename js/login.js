@@ -33,6 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const isPassword = passwordInput.getAttribute('type') === 'password';
       passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
       eyeIcon.className = isPassword ? 'bi bi-eye-slash' : 'bi bi-eye';
+      btnTogglePassword.setAttribute('aria-pressed', String(isPassword));
     });
   }
 
@@ -104,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function showLoginAlert(message, type) {
     if (!loginAlert) return;
-    loginAlert.className = `alert alert-${type} mt-3 mb-0 py-2 px-3 small text-center`;
+    loginAlert.className = `alert alert-${type} mt-2 mb-0 py-2 px-3 small text-center`;
     loginAlert.textContent = message;
     loginAlert.classList.remove('d-none');
   }

@@ -32,24 +32,24 @@
     modalEl.innerHTML = `
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content ub-modal-card">
-          <div class="modal-header border-0 pb-0 pt-4 px-4">
-            <div class="d-flex align-items-center gap-2">
+          <div class="modal-header border-0 align-items-start gap-2">
+            <div class="d-flex align-items-center gap-2 min-w-0 flex-grow-1">
               <span class="ub-modal-icon-lock">
                 <i class="bi bi-lock-fill fs-5" aria-hidden="true"></i>
               </span>
-              <div>
+              <div class="min-w-0">
                 <div class="meta-kicker">Mode Tamu · Akses terbatas</div>
                 <h5 class="modal-title section-title mb-0" id="guestLoginModalTitle">Login SSO UB Diperlukan</h5>
               </div>
             </div>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            <button type="button" class="btn-close flex-shrink-0" data-bs-dismiss="modal" aria-label="Tutup"></button>
           </div>
-          <div class="modal-body px-4 pt-3 pb-2">
+          <div class="modal-body">
             <p class="page-subtitle mb-0">
               Fitur <strong class="text-dark" id="guestModalFeatureName">Fitur ini</strong> hanya tersedia untuk pengguna yang masuk dengan akun <strong>SSO Universitas Brawijaya</strong>.
             </p>
           </div>
-          <div class="modal-footer border-0 px-4 pb-4 pt-3 d-flex gap-2 flex-nowrap">
+          <div class="modal-footer border-0 d-flex gap-2 ub-modal-actions">
             <button type="button" class="btn btn-light rounded-3 px-3 py-2 fw-semibold text-secondary flex-fill" data-bs-dismiss="modal">Tetap sebagai Tamu</button>
             <a href="index.html?feature=Fitur%20ini" id="guestModalLoginBtn" class="btn btn-primary rounded-3 px-3 py-2 fw-semibold flex-fill text-center">Masuk dengan SSO UB</a>
           </div>

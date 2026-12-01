@@ -3,6 +3,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const counterDipilihText = document.getElementById('counterDipilihText');
   const previewDashList = document.getElementById('previewDashList');
   const badgeSavedStatus = document.getElementById('badgeSavedStatus');
+  const settingsSearchInput = document.getElementById('settingsAreaSearchInput');
+  const settingsSearchClear = document.getElementById('settingsAreaSearchClear');
+  const settingsEmptyState = document.getElementById('settingsEmptyState');
+  const btnResetSettingsSearch = document.getElementById('btnResetSettingsSearch');
 
   const STORAGE_KEY = 'ubparkir_fav_areas';
   const DEFAULT_AREAS = ['Parkir FILKOM', 'Parkir Fakultas Teknik', 'Parkir FEB'];
@@ -105,5 +109,58 @@ document.addEventListener('DOMContentLoaded', () => {
         badgeSavedStatus.style.opacity = '1';
       }, 200);
     }
+  }
+
+  function applySettingsSearch() {
+    if (!settingsSearchInput) return;
+    const query = settingsSearchInput.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    areaSelectCards.forEach((card) => {
+      const areaName = card.getAttribute('data-area') || '';
+      const keywords = card.getAttribute('data-keywords') || '';
+      const slotText = card.getAttribute('data-slot') || '';
+      const searchable = `${areaName} ${keywords} ${slotText}`.toLowerCase();
+      const isMatch = !query || searchable.includes(query);
+      const colWrapper = card.closest('.col-12');
+
+      if (colWrapper) {
+        colWrapper.classList.toggle('d-none', !isMatch);
+      }
+      if (isMatch) visibleCount++;
+    });
+
+    if (settingsSearchClear) {
+      settingsSearchClear.classList.toggle('d-none', query.length === 0);
+    }
+
+    if (settingsEmptyState) {
+      settingsEmptyState.classList.toggle('d-none', visibleCount > 0);
+    }
+  }
+
+  function clearSettingsSearch() {
+    if (!settingsSearchInput) return;
+    settingsSearchInput.value = '';
+    applySettingsSearch();
+    settingsSearchInput.focus();
+  }
+
+  if (settingsSearchInput) {
+    settingsSearchInput.addEventListener('input', applySettingsSearch);
+    settingsSearchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && settingsSearchInput.value) {
+        e.preventDefault();
+        clearSettingsSearch();
+      }
+    });
+  }
+
+  if (settingsSearchClear) {
+    settingsSearchClear.addEventListener('click', clearSettingsSearch);
+  }
+
+  if (btnResetSettingsSearch) {
+    btnResetSettingsSearch.addEventListener('click', clearSettingsSearch);
   }
 });

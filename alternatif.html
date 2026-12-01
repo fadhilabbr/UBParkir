@@ -72,9 +72,11 @@
 
       <div class="mb-4">
 
-        <button type="button" class="ub-mobile-menu-btn d-lg-none mb-3" id="btnToggleSidebar" aria-label="Buka Menu" aria-expanded="false">
-          <i class="bi bi-list fs-5" aria-hidden="true"></i>
-        </button>
+        <div class="d-lg-none mb-3">
+          <button type="button" class="ub-mobile-menu-btn" id="btnToggleSidebar" aria-label="Buka Menu" aria-expanded="false">
+            <i class="bi bi-list fs-5" aria-hidden="true"></i>
+          </button>
+        </div>
 
         <a href="area-parkir.html" class="link-back">
           <i class="bi bi-chevron-left me-1" aria-hidden="true"></i>
@@ -96,13 +98,13 @@
           </div>
 
           <div class="ub-card ub-card--padded-md ub-card--hover alt-card">
-            <div>
+            <div class="alt-card-info">
               <h2 class="section-title mb-1">Parkir Fakultas Teknik</h2>
               <div class="meta-caption mb-2"><span class="font-mono-data">± 300 m</span> · sekitar <span class="font-mono-data">2 menit</span></div>
               <span class="status-badge status-badge--lega">Lega</span>
             </div>
-            <div class="d-flex align-items-center gap-3">
-              <div class="text-end">
+            <div class="d-flex align-items-center gap-3 alt-card-actions">
+              <div class="text-end alt-card-metric">
                 <div class="kpi-value kpi-value--md">64</div>
                 <div class="meta-caption">slot</div>
               </div>
@@ -114,13 +116,13 @@
           </div>
 
           <div class="ub-card ub-card--padded-md ub-card--hover alt-card">
-            <div>
+            <div class="alt-card-info">
               <h2 class="section-title mb-1">Parkir FIA</h2>
               <div class="meta-caption mb-2"><span class="font-mono-data">± 550 m</span> · sekitar <span class="font-mono-data">3 menit</span></div>
               <span class="status-badge status-badge--lega">Lega</span>
             </div>
-            <div class="d-flex align-items-center gap-3">
-              <div class="text-end">
+            <div class="d-flex align-items-center gap-3 alt-card-actions">
+              <div class="text-end alt-card-metric">
                 <div class="kpi-value kpi-value--md">38</div>
                 <div class="meta-caption">slot</div>
               </div>
@@ -132,13 +134,13 @@
           </div>
 
           <div class="ub-card ub-card--padded-md ub-card--hover alt-card">
-            <div>
+            <div class="alt-card-info">
               <h2 class="section-title mb-1">Parkir FIB</h2>
               <div class="meta-caption mb-2"><span class="font-mono-data">± 700 m</span> · sekitar <span class="font-mono-data">4 menit</span></div>
               <span class="status-badge status-badge--warning">Hampir penuh</span>
             </div>
-            <div class="d-flex align-items-center gap-3">
-              <div class="text-end">
+            <div class="d-flex align-items-center gap-3 alt-card-actions">
+              <div class="text-end alt-card-metric">
                 <div class="kpi-value kpi-value--md">21</div>
                 <div class="meta-caption">slot</div>
               </div>
@@ -171,7 +173,7 @@
               <p class="meta-caption mb-2">
                 Cek jam kosong lewat prediksi, atau lihat semua area.
               </p>
-              <a href="prediksi.html" class="ub-link-accent">
+              <a href="prediksi.html" class="ub-link-accent alt-prediksi-link">
                 Buka prediksi traffic
               </a>
             </div>
@@ -196,21 +198,23 @@
           <div class="list-group">
             <label class="list-group-item d-flex align-items-center gap-3 py-3">
               <input class="form-check-input flex-shrink-0" type="radio" name="navApp" value="Google Maps" checked>
-              <div>
-                <strong>Google Maps</strong> <span class="badge bg-primary-subtle text-primary ms-1">Direkomendasikan</span>
+              <div class="alt-nav-copy">
+                <div class="d-flex flex-wrap align-items-center gap-1">
+                  <strong>Google Maps</strong> <span class="badge bg-primary-subtle text-primary">Direkomendasikan</span>
+                </div>
                 <small class="text-muted d-block">Navigasi akurat dengan estimasi traffic langsung</small>
               </div>
             </label>
             <label class="list-group-item d-flex align-items-center gap-3 py-3">
               <input class="form-check-input flex-shrink-0" type="radio" name="navApp" value="Waze">
-              <div>
+              <div class="alt-nav-copy">
                 <strong>Waze</strong>
                 <small class="text-muted d-block">Peringatan rute macet &amp; kondisi jalan real-time</small>
               </div>
             </label>
             <label class="list-group-item d-flex align-items-center gap-3 py-3">
               <input class="form-check-input flex-shrink-0" type="radio" name="navApp" value="Apple Maps">
-              <div>
+              <div class="alt-nav-copy">
                 <strong>Apple Maps</strong>
                 <small class="text-muted d-block">Optimal untuk pengguna perangkat iOS / Safari</small>
               </div>

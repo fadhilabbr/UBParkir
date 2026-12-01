@@ -73,7 +73,7 @@
       <div>
         <a href="profil.html" class="back-link">
           <i class="bi bi-chevron-left me-1" aria-hidden="true"></i>
-          <span>Profil</span>
+          <span>Kembali ke Profil</span>
         </a>
       </div>
 
@@ -83,7 +83,7 @@
           <i class="bi bi-list fs-5" aria-hidden="true"></i>
         </button>
 
-        <h1 class="page-title mb-0">Pengaturan Dashboard</h1>
+        <h1 class="page-title mb-0 text-break">Pengaturan Dashboard</h1>
       </div>
       <p class="page-subtitle mb-4">Pilih area parkir yang ingin ditampilkan di Dashboard. Maksimal 3 area.</p>
 
@@ -99,11 +99,26 @@
             </div>
           </div>
 
+          <div class="ub-search mb-3">
+            <i class="bi bi-search ub-search-icon" aria-hidden="true"></i>
+            <input
+              type="search"
+              id="settingsAreaSearchInput"
+              class="ub-search-input"
+              placeholder="Cari area parkir untuk ditampilkan di dashboard..."
+              aria-label="Cari area parkir favorit"
+              autocomplete="off"
+            >
+            <button type="button" class="ub-search-clear d-none" id="settingsAreaSearchClear" aria-label="Hapus pencarian">
+              <i class="bi bi-x-lg" aria-hidden="true"></i>
+            </button>
+          </div>
+
           <div class="row g-3" id="areaSelectGrid">
 
             <div class="col-12 col-md-6">
-              <div class="ub-card ub-card--selectable area-select-card selected" tabindex="0" role="button" aria-pressed="true" data-area="Parkir FILKOM" data-slot="150 slot">
-                <div>
+              <div class="ub-card ub-card--selectable area-select-card selected" tabindex="0" role="button" aria-pressed="true" data-area="Parkir FILKOM" data-keywords="parkir filkom fakultas ilmu komputer" data-slot="150 slot">
+                <div class="area-select-info">
                   <div class="area-select-title">Parkir FILKOM</div>
                   <div class="area-select-sub font-mono-data">150 slot</div>
                 </div>
@@ -114,8 +129,8 @@
             </div>
 
             <div class="col-12 col-md-6">
-              <div class="ub-card ub-card--selectable area-select-card selected" tabindex="0" role="button" aria-pressed="true" data-area="Parkir Fakultas Teknik" data-slot="200 slot">
-                <div>
+              <div class="ub-card ub-card--selectable area-select-card selected" tabindex="0" role="button" aria-pressed="true" data-area="Parkir Fakultas Teknik" data-keywords="parkir fakultas teknik ft" data-slot="200 slot">
+                <div class="area-select-info">
                   <div class="area-select-title">Parkir Fakultas Teknik</div>
                   <div class="area-select-sub font-mono-data">200 slot</div>
                 </div>
@@ -126,8 +141,8 @@
             </div>
 
             <div class="col-12 col-md-6">
-              <div class="ub-card ub-card--selectable area-select-card selected" tabindex="0" role="button" aria-pressed="true" data-area="Parkir FEB" data-slot="120 slot">
-                <div>
+              <div class="ub-card ub-card--selectable area-select-card selected" tabindex="0" role="button" aria-pressed="true" data-area="Parkir FEB" data-keywords="parkir feb fakultas ekonomi bisnis" data-slot="120 slot">
+                <div class="area-select-info">
                   <div class="area-select-title">Parkir FEB</div>
                   <div class="area-select-sub font-mono-data">120 slot</div>
                 </div>
@@ -138,8 +153,8 @@
             </div>
 
             <div class="col-12 col-md-6">
-              <div class="ub-card ub-card--selectable area-select-card" tabindex="0" role="button" aria-pressed="false" data-area="Parkir FIA" data-slot="90 slot">
-                <div>
+              <div class="ub-card ub-card--selectable area-select-card" tabindex="0" role="button" aria-pressed="false" data-area="Parkir FIA" data-keywords="parkir fia fakultas ilmu administrasi" data-slot="90 slot">
+                <div class="area-select-info">
                   <div class="area-select-title">Parkir FIA</div>
                   <div class="area-select-sub font-mono-data">90 slot</div>
                 </div>
@@ -150,8 +165,8 @@
             </div>
 
             <div class="col-12 col-md-6">
-              <div class="ub-card ub-card--selectable area-select-card" tabindex="0" role="button" aria-pressed="false" data-area="Parkir Fakultas Pertanian" data-slot="110 slot">
-                <div>
+              <div class="ub-card ub-card--selectable area-select-card" tabindex="0" role="button" aria-pressed="false" data-area="Parkir Fakultas Pertanian" data-keywords="parkir fakultas pertanian fp" data-slot="110 slot">
+                <div class="area-select-info">
                   <div class="area-select-title">Parkir Fakultas Pertanian</div>
                   <div class="area-select-sub font-mono-data">110 slot</div>
                 </div>
@@ -162,8 +177,8 @@
             </div>
 
             <div class="col-12 col-md-6">
-              <div class="ub-card ub-card--selectable area-select-card" tabindex="0" role="button" aria-pressed="false" data-area="Parkir FIB" data-slot="80 slot">
-                <div>
+              <div class="ub-card ub-card--selectable area-select-card" tabindex="0" role="button" aria-pressed="false" data-area="Parkir FIB" data-keywords="parkir fib fakultas ilmu budaya" data-slot="80 slot">
+                <div class="area-select-info">
                   <div class="area-select-title">Parkir FIB</div>
                   <div class="area-select-sub font-mono-data">80 slot</div>
                 </div>
@@ -173,6 +188,20 @@
               </div>
             </div>
 
+          </div>
+
+          <div class="ub-empty-state d-none mt-3" id="settingsEmptyState" aria-live="polite">
+            <div class="ub-empty-state-icon">
+              <i class="bi bi-search" aria-hidden="true"></i>
+            </div>
+            <h2 class="ub-empty-state-title">Area parkir tidak ditemukan</h2>
+            <p class="ub-empty-state-desc">
+              Tidak ada pilihan area parkir yang cocok dengan kata kunci pencarian Anda.
+            </p>
+            <button type="button" class="ub-btn-outline" id="btnResetSettingsSearch">
+              <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+              <span>Tampilkan semua area</span>
+            </button>
           </div>
 
           <div class="toast-container ub-toast-container" id="ubToastContainer"></div>

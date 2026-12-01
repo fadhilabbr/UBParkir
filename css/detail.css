@@ -5,6 +5,12 @@
   border-radius: var(--radius-pill);
   display: inline-block;
   flex-shrink: 0;
+  margin-top: 0.42rem;
+}
+
+.detail-info-copy {
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .denah-canvas {
@@ -68,6 +74,18 @@
 
 @media (max-width: 767.98px) {
   .denah-canvas {
-    padding: 1.25rem 1rem;
+    padding: 1.25rem 0.9rem;
+    min-height: 250px;
+  }
+
+  .parking-bay {
+    width: 44px;
+    height: 56px;
+  }
+
+  .detail-prediksi-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 }

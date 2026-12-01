@@ -126,31 +126,107 @@ document.addEventListener('DOMContentLoaded', () => {
   const areaCardCols = document.querySelectorAll('.area-card-col');
   const areaCountLabel = document.getElementById('areaCountLabel');
   const areaCardsContainer = document.getElementById('areaCardsContainer');
+  const areaSearchInput = document.getElementById('areaSearchInput');
+  const areaSearchClear = document.getElementById('areaSearchClear');
+  const areaEmptyState = document.getElementById('areaEmptyState');
+  const areaEmptyDesc = document.getElementById('areaEmptyDesc');
+  const btnResetAreaFilter = document.getElementById('btnResetAreaFilter');
+
+  let activeFilter = 'all';
+  let searchQuery = '';
+
+  function applyAreaFilters() {
+    const query = searchQuery.trim().toLowerCase();
+    let visibleCount = 0;
+
+    areaCardCols.forEach((cardCol) => {
+      const cardStatus = cardCol.getAttribute('data-status') || '';
+      const keywords = cardCol.getAttribute('data-keywords') || '';
+      const titleText = cardCol.querySelector('.section-title')?.textContent || '';
+      const badgeText = cardCol.querySelector('.status-badge')?.textContent || '';
+      const searchable = `${keywords} ${titleText} ${badgeText}`.toLowerCase();
+
+      const matchesStatus = activeFilter === 'all' || cardStatus === activeFilter;
+      const matchesQuery = !query || searchable.includes(query);
+      const isMatch = matchesStatus && matchesQuery;
+
+      cardCol.style.display = '';
+      cardCol.classList.toggle('d-none', !isMatch);
+      if (isMatch) visibleCount++;
+    });
+
+    if (areaCountLabel) {
+      areaCountLabel.textContent = `${visibleCount} area ditampilkan`;
+    }
+
+    if (areaSearchClear) {
+      areaSearchClear.classList.toggle('d-none', query.length === 0);
+    }
+
+    if (areaEmptyState) {
+      areaEmptyState.classList.toggle('d-none', visibleCount > 0);
+    }
+
+    if (areaEmptyDesc && visibleCount === 0) {
+      areaEmptyDesc.textContent = query
+        ? `Tidak ada area parkir yang cocok dengan "${searchQuery.trim()}" pada filter ini.`
+        : 'Tidak ada area parkir yang sesuai dengan filter status saat ini.';
+    }
+  }
+
+  function clearAreaSearch(shouldFocus = true) {
+    searchQuery = '';
+    if (areaSearchInput) {
+      areaSearchInput.value = '';
+      if (shouldFocus) areaSearchInput.focus();
+    }
+    applyAreaFilters();
+  }
 
   if (filterPills.length > 0 && areaCardCols.length > 0) {
     filterPills.forEach((pill) => {
       pill.addEventListener('click', () => {
         filterPills.forEach((p) => p.classList.remove('active'));
         pill.classList.add('active');
-
-        const filterValue = pill.getAttribute('data-filter');
-        let visibleCount = 0;
-
-        areaCardCols.forEach((cardCol) => {
-          const cardStatus = cardCol.getAttribute('data-status');
-          if (filterValue === 'all' || cardStatus === filterValue) {
-            cardCol.style.display = 'block';
-            visibleCount++;
-          } else {
-            cardCol.style.display = 'none';
-          }
-        });
-
-        if (areaCountLabel) {
-          areaCountLabel.textContent = `${visibleCount} area ditampilkan`;
-        }
+        activeFilter = pill.getAttribute('data-filter') || 'all';
+        applyAreaFilters();
       });
     });
+  }
+
+  if (areaSearchInput) {
+    areaSearchInput.addEventListener('input', () => {
+      searchQuery = areaSearchInput.value;
+      applyAreaFilters();
+    });
+
+    areaSearchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && areaSearchInput.value) {
+        e.preventDefault();
+        clearAreaSearch(true);
+      }
+    });
+  }
+
+  if (areaSearchClear) {
+    areaSearchClear.addEventListener('click', () => clearAreaSearch(true));
+  }
+
+  if (btnResetAreaFilter) {
+    btnResetAreaFilter.addEventListener('click', () => {
+      activeFilter = 'all';
+      filterPills.forEach((p) => {
+        p.classList.toggle('active', p.getAttribute('data-filter') === 'all');
+      });
+      clearAreaSearch(true);
+    });
+  }
+
+  const initialQuery = new URLSearchParams(window.location.search).get('q');
+  if (initialQuery && areaSearchInput) {
+    areaSearchInput.value = initialQuery.trim();
+    searchQuery = initialQuery.trim();
+    applyAreaFilters();
   }
 
   if (areaCardsContainer) {

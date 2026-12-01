@@ -1,5 +1,6 @@
 .laporan-tab-bar {
   display: inline-flex;
+  max-width: 100%;
   background-color: var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 4px;
@@ -15,6 +16,7 @@
   font-weight: 600;
   color: var(--text-secondary);
   cursor: pointer;
+  min-width: 0;
   transition: background-color 80ms var(--ease-out), color 80ms var(--ease-out), transform 80ms var(--ease-out);
   user-select: none;
 }
@@ -31,6 +33,7 @@
 
 .star-rating-box {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
 }
@@ -84,9 +87,19 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   cursor: pointer;
   transition: border-color 140ms var(--ease-out), color 140ms var(--ease-out), background-color 140ms var(--ease-out), transform 140ms var(--ease-out);
   flex: 1;
+}
+
+#labelFotoText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .btn-add-photo:hover {
@@ -99,16 +112,45 @@
   transform: scale(0.97);
 }
 
+#viewLaporanKejadian .ub-pill--sm,
+#viewFeedback .ub-pill--sm {
+  max-width: 100%;
+  text-align: center;
+}
+
 @media (max-width: 767.98px) {
   .laporan-tab-bar {
     display: flex;
     width: 100%;
+    margin-bottom: 1.25rem;
   }
 
   .laporan-tab-btn {
-    flex: 1;
-    padding: 0.55rem 0.75rem;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0.55rem 0.6rem;
     min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .star-rating-box {
+    gap: 0.25rem;
+  }
+
+  .star-btn {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .rating-text-label {
+    margin-left: 0.4rem;
   }
 
   .btn-add-photo {
@@ -116,5 +158,23 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .laporan-tab-btn {
+    font-size: 0.82rem;
+    padding: 0.5rem 0.45rem;
+  }
+
+  .rating-text-label {
+    flex-basis: 100%;
+    margin-left: 0;
+    margin-top: 0.15rem;
+    font-size: 0.9rem;
+  }
+
+  #btnSubmitFeedback {
+    width: 100%;
   }
 }

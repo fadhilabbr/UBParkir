@@ -71,20 +71,39 @@
     <main class="dash-content" id="mainContent">
 
       <header class="d-flex align-items-center justify-content-between mb-4">
-        <div class="d-flex align-items-center gap-3">
+        <div class="d-flex align-items-start align-items-sm-center gap-3 area-header-lead">
 
-          <button type="button" class="ub-mobile-menu-btn d-lg-none" id="btnToggleSidebar" aria-label="Buka Menu" aria-expanded="false">
+          <button type="button" class="ub-mobile-menu-btn d-lg-none flex-shrink-0" id="btnToggleSidebar" aria-label="Buka Menu" aria-expanded="false">
             <i class="bi bi-list fs-5" aria-hidden="true"></i>
           </button>
 
-          <div>
+          <div class="area-header-copy">
             <h1 class="page-title">Area Parkir UB</h1>
             <p class="page-subtitle">Ketersediaan slot di seluruh area parkir fakultas</p>
           </div>
         </div>
       </header>
 
-      <section class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+      <section class="d-flex flex-column gap-3 mb-4">
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 gap-sm-3">
+          <div class="ub-search ub-search--compact">
+            <i class="bi bi-search ub-search-icon" aria-hidden="true"></i>
+            <input
+              type="search"
+              id="areaSearchInput"
+              class="ub-search-input"
+              placeholder="Cari area parkir atau fakultas..."
+              aria-label="Cari area parkir atau fakultas"
+              autocomplete="off"
+            >
+            <button type="button" class="ub-search-clear d-none" id="areaSearchClear" aria-label="Hapus pencarian">
+              <i class="bi bi-x-lg" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <span class="text-secondary small fw-medium font-mono-data" id="areaCountLabel">5 area ditampilkan</span>
+        </div>
 
         <div class="d-flex align-items-center flex-wrap gap-2" role="group" aria-label="Filter status area parkir">
 
@@ -98,20 +117,18 @@
           <button type="button" class="ub-pill" data-filter="penuh">Penuh</button>
         </div>
 
-        <span class="text-secondary small fw-medium font-mono-data" id="areaCountLabel">5 area ditampilkan</span>
-
       </section>
 
       <section class="row g-3" id="areaCardsContainer">
 
-        <div class="col-12 col-md-6 col-lg-4 area-card-col" data-status="warning">
+        <div class="col-12 col-md-6 col-xl-4 area-card-col" data-status="warning" data-keywords="parkir filkom fakultas ilmu komputer">
           <div class="ub-card ub-card--padded-lg ub-card--hover h-100 d-flex flex-column justify-content-between">
             <div>
-              <div class="d-flex align-items-center justify-content-between mb-2">
-                <h3 class="section-title">Parkir FILKOM</h3>
-                <span class="status-badge status-badge--warning">Hampir penuh</span>
+              <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="section-title area-card-title">Parkir FILKOM</h3>
+                <span class="status-badge status-badge--warning flex-shrink-0">Hampir penuh</span>
               </div>
-              <div class="d-flex align-items-baseline gap-2 mb-3">
+              <div class="d-flex align-items-baseline gap-2 flex-wrap mb-3">
                 <span class="kpi-value">12</span>
                 <span class="meta-caption">slot tersisa dari <span class="font-mono-data">150</span></span>
               </div>
@@ -121,21 +138,21 @@
               </div>
             </div>
 
-            <div class="d-flex gap-2">
+            <div class="d-flex flex-column flex-sm-row gap-2">
               <a href="detail-parkir.html" class="ub-btn-primary ub-btn-primary--sm flex-fill">Lihat Detail</a>
               <a href="alternatif.html" class="ub-btn-outline flex-fill">Lihat Alternatif</a>
             </div>
           </div>
         </div>
 
-        <div class="col-12 col-md-6 col-lg-4 area-card-col" data-status="lega">
+        <div class="col-12 col-md-6 col-xl-4 area-card-col" data-status="lega" data-keywords="parkir fakultas teknik ft">
           <div class="ub-card ub-card--padded-lg ub-card--hover h-100 d-flex flex-column justify-content-between">
             <div>
-              <div class="d-flex align-items-center justify-content-between mb-2">
-                <h3 class="section-title">Parkir Fakultas Teknik</h3>
-                <span class="status-badge status-badge--lega">Lega</span>
+              <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="section-title area-card-title">Parkir Fakultas Teknik</h3>
+                <span class="status-badge status-badge--lega flex-shrink-0">Lega</span>
               </div>
-              <div class="d-flex align-items-baseline gap-2 mb-3">
+              <div class="d-flex align-items-baseline gap-2 flex-wrap mb-3">
                 <span class="kpi-value">64</span>
                 <span class="meta-caption">slot tersisa dari <span class="font-mono-data">200</span></span>
               </div>
@@ -145,21 +162,21 @@
               </div>
             </div>
 
-            <div class="d-flex gap-2">
+            <div class="d-flex flex-column flex-sm-row gap-2">
               <button type="button" class="ub-btn-primary ub-btn-primary--sm flex-fill" data-action="detail" data-area="Parkir Fakultas Teknik" data-total="200" data-sisa="64" data-status="lega">Lihat Detail</button>
               <button type="button" class="ub-btn-outline flex-fill" data-action="alternatif" data-area="Parkir Fakultas Teknik">Lihat Alternatif</button>
             </div>
           </div>
         </div>
 
-        <div class="col-12 col-md-6 col-lg-4 area-card-col" data-status="penuh">
+        <div class="col-12 col-md-6 col-xl-4 area-card-col" data-status="penuh" data-keywords="parkir feb fakultas ekonomi bisnis">
           <div class="ub-card ub-card--padded-lg ub-card--hover h-100 d-flex flex-column justify-content-between">
             <div>
-              <div class="d-flex align-items-center justify-content-between mb-2">
-                <h3 class="section-title">Parkir FEB</h3>
-                <span class="status-badge status-badge--penuh">Penuh</span>
+              <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="section-title area-card-title">Parkir FEB</h3>
+                <span class="status-badge status-badge--penuh flex-shrink-0">Penuh</span>
               </div>
-              <div class="d-flex align-items-baseline gap-2 mb-3">
+              <div class="d-flex align-items-baseline gap-2 flex-wrap mb-3">
                 <span class="kpi-value">0</span>
                 <span class="meta-caption">slot tersisa dari <span class="font-mono-data">120</span></span>
               </div>
@@ -169,21 +186,21 @@
               </div>
             </div>
 
-            <div class="d-flex gap-2">
+            <div class="d-flex flex-column flex-sm-row gap-2">
               <button type="button" class="ub-btn-primary ub-btn-primary--sm flex-fill" data-action="detail" data-area="Parkir FEB" data-total="120" data-sisa="0" data-status="penuh">Lihat Detail</button>
               <button type="button" class="ub-btn-outline flex-fill" data-action="alternatif" data-area="Parkir FEB">Lihat Alternatif</button>
             </div>
           </div>
         </div>
 
-        <div class="col-12 col-md-6 col-lg-4 area-card-col" data-status="lega">
+        <div class="col-12 col-md-6 col-xl-4 area-card-col" data-status="lega" data-keywords="parkir fia fakultas ilmu administrasi">
           <div class="ub-card ub-card--padded-lg ub-card--hover h-100 d-flex flex-column justify-content-between">
             <div>
-              <div class="d-flex align-items-center justify-content-between mb-2">
-                <h3 class="section-title">Parkir FIA</h3>
-                <span class="status-badge status-badge--lega">Lega</span>
+              <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="section-title area-card-title">Parkir FIA</h3>
+                <span class="status-badge status-badge--lega flex-shrink-0">Lega</span>
               </div>
-              <div class="d-flex align-items-baseline gap-2 mb-3">
+              <div class="d-flex align-items-baseline gap-2 flex-wrap mb-3">
                 <span class="kpi-value">38</span>
                 <span class="meta-caption">slot tersisa dari <span class="font-mono-data">90</span></span>
               </div>
@@ -193,21 +210,21 @@
               </div>
             </div>
 
-            <div class="d-flex gap-2">
+            <div class="d-flex flex-column flex-sm-row gap-2">
               <button type="button" class="ub-btn-primary ub-btn-primary--sm flex-fill" data-action="detail" data-area="Parkir FIA" data-total="90" data-sisa="38" data-status="lega">Lihat Detail</button>
               <button type="button" class="ub-btn-outline flex-fill" data-action="alternatif" data-area="Parkir FIA">Lihat Alternatif</button>
             </div>
           </div>
         </div>
 
-        <div class="col-12 col-md-6 col-lg-4 area-card-col" data-status="warning">
+        <div class="col-12 col-md-6 col-xl-4 area-card-col" data-status="warning" data-keywords="parkir fakultas pertanian fp">
           <div class="ub-card ub-card--padded-lg ub-card--hover h-100 d-flex flex-column justify-content-between">
             <div>
-              <div class="d-flex align-items-center justify-content-between mb-2">
-                <h3 class="section-title">Parkir Fakultas Pertanian</h3>
-                <span class="status-badge status-badge--warning">Hampir penuh</span>
+              <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="section-title area-card-title">Parkir Fakultas Pertanian</h3>
+                <span class="status-badge status-badge--warning flex-shrink-0">Hampir penuh</span>
               </div>
-              <div class="d-flex align-items-baseline gap-2 mb-3">
+              <div class="d-flex align-items-baseline gap-2 flex-wrap mb-3">
                 <span class="kpi-value">5</span>
                 <span class="meta-caption">slot tersisa dari <span class="font-mono-data">110</span></span>
               </div>
@@ -217,7 +234,7 @@
               </div>
             </div>
 
-            <div class="d-flex gap-2">
+            <div class="d-flex flex-column flex-sm-row gap-2">
               <button type="button" class="ub-btn-primary ub-btn-primary--sm flex-fill" data-action="detail" data-area="Parkir Fakultas Pertanian" data-total="110" data-sisa="5" data-status="warning">Lihat Detail</button>
               <button type="button" class="ub-btn-outline flex-fill" data-action="alternatif" data-area="Parkir Fakultas Pertanian">Lihat Alternatif</button>
             </div>
@@ -226,24 +243,38 @@
 
       </section>
 
+      <section class="ub-empty-state d-none mt-3" id="areaEmptyState" aria-live="polite">
+        <div class="ub-empty-state-icon">
+          <i class="bi bi-search" aria-hidden="true"></i>
+        </div>
+        <h2 class="ub-empty-state-title">Area parkir tidak ditemukan</h2>
+        <p class="ub-empty-state-desc" id="areaEmptyDesc">
+          Tidak ada area parkir yang sesuai dengan pencarian atau filter status saat ini.
+        </p>
+        <button type="button" class="ub-btn-outline" id="btnResetAreaFilter">
+          <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+          <span>Reset pencarian &amp; filter</span>
+        </button>
+      </section>
+
     </main>
   </div>
 
   <div class="modal fade" id="modalDetailSlot" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content ub-modal-card">
-        <div class="modal-header border-0 pb-0">
-          <div>
+        <div class="modal-header border-0 pb-0 align-items-start gap-3">
+          <div class="area-modal-heading">
             <div class="meta-kicker mb-1">Denah parkir interaktif</div>
             <h5 class="modal-title fw-bold text-dark" id="modalDetailTitle">Detail Area Parkir</h5>
             <p class="text-muted small mb-0" id="modalDetailSubtitle">Pantau status slot kosong dan terisi secara visual.</p>
           </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          <button type="button" class="btn-close flex-shrink-0" data-bs-dismiss="modal" aria-label="Tutup"></button>
         </div>
 
         <div class="modal-body pt-3">
 
-          <div class="d-flex flex-wrap gap-3 mb-3 p-2 bg-light rounded-3 small">
+          <div class="d-flex flex-wrap gap-2 gap-sm-3 mb-3 p-2 p-sm-3 bg-light rounded-3 small">
             <div class="d-flex align-items-center gap-2">
               <div class="legend-swatch legend-swatch--empty"></div>
               <span>Kosong (Tersedia)</span>

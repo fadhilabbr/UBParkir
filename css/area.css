@@ -1,3 +1,18 @@
+.area-header-lead,
+.area-header-copy,
+.area-card-title,
+.area-modal-heading {
+  min-width: 0;
+}
+
+.area-header-lead {
+  flex: 1 1 auto;
+}
+
+.area-card-title {
+  overflow-wrap: break-word;
+}
+
 .filter-icon-label {
   width: 38px;
   height: 38px;
@@ -7,13 +22,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   box-shadow: var(--shadow-flat);
   color: var(--text-primary);
 }
 
 .denah-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 10px;
   padding: 1rem;
   background: var(--bg-subtle);
@@ -65,6 +81,37 @@
 
 @media (max-width: 991.98px) {
   .denah-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .filter-icon-label {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .denah-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 0.75rem;
+  }
+
+  .denah-slot {
+    height: 48px;
+    min-height: 48px;
+  }
+
+  #modalDetailSlot .modal-footer {
+    flex-direction: column-reverse;
+    gap: 0.5rem;
+  }
+
+  #modalDetailSlot .modal-footer > .btn {
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
   }
 }

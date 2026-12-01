@@ -1,4 +1,5 @@
 .nav-options-wrapper {
+  width: 100%;
   max-width: 650px;
   display: flex;
   flex-direction: column;
@@ -10,6 +11,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 68px;
+}
+
+.nav-card-main,
+.nav-card-text {
+  min-width: 0;
+  flex: 1;
 }
 
 .nav-card:hover .ub-icon-box {
@@ -21,12 +30,16 @@
   font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 0.15rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .nav-desc {
   font-size: 0.82rem;
   color: var(--text-muted);
   margin: 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .nav-radio-indicator {
@@ -56,4 +69,14 @@
 
 .nav-card.selected .nav-radio-inner-dot {
   display: block;
+}
+
+@media (max-width: 575.98px) {
+  .nav-options-wrapper {
+    gap: 0.75rem;
+  }
+
+  .nav-card {
+    padding: 1rem 1.1rem;
+  }
 }

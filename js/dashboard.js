@@ -6,13 +6,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if (isGuest) {
     const dashGreeting = document.getElementById('dashGreeting');
     const dashSubtitle = document.getElementById('dashSubtitle');
-    const userProfileDropdown = document.getElementById('userProfileDropdown');
     const guestHeaderActions = document.getElementById('guestHeaderActions');
     const areaSectionTitle = document.getElementById('areaSectionTitle');
 
     if (dashGreeting) dashGreeting.textContent = 'Selamat datang, Tamu';
     if (dashSubtitle) dashSubtitle.textContent = 'Pantau ketersediaan slot & prediksi · Masuk SSO untuk laporan & pengaturan';
-    if (userProfileDropdown) userProfileDropdown.classList.add('d-none');
     if (guestHeaderActions) guestHeaderActions.classList.remove('d-none');
     if (areaSectionTitle) areaSectionTitle.textContent = 'Area parkir populer';
   } else {
@@ -40,11 +38,11 @@ document.addEventListener('DOMContentLoaded', () => {
               cardCol.className = colClass;
               cardCol.innerHTML = `
                 <a href="${href}" class="ub-card ub-card--padded ub-card--interactive ub-card--status-${data.status} h-100">
-                  <div class="d-flex align-items-center justify-content-between mb-2">
-                    <h3 class="section-title">${data.name}</h3>
-                    <span class="status-badge ${data.badgeClass}">${data.statusBadge}</span>
+                  <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+                    <h3 class="section-title dash-card-title">${data.name}</h3>
+                    <span class="status-badge ${data.badgeClass} flex-shrink-0">${data.statusBadge}</span>
                   </div>
-                  <div class="d-flex align-items-baseline gap-2 mb-3">
+                  <div class="d-flex align-items-baseline gap-2 flex-wrap mb-3">
                     <span class="kpi-value">${data.sisa}</span>
                     <span class="meta-caption">slot tersisa dari <span class="font-mono-data">${data.kapasitas}</span></span>
                   </div>

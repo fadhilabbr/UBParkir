@@ -7,14 +7,18 @@ document.addEventListener('DOMContentLoaded', () => {
   if (tabLaporanKejadian && tabFeedback && viewLaporanKejadian && viewFeedback) {
     tabLaporanKejadian.addEventListener('click', () => {
       tabLaporanKejadian.classList.add('active');
+      tabLaporanKejadian.setAttribute('aria-selected', 'true');
       tabFeedback.classList.remove('active');
+      tabFeedback.setAttribute('aria-selected', 'false');
       viewLaporanKejadian.classList.remove('d-none');
       viewFeedback.classList.add('d-none');
     });
 
     tabFeedback.addEventListener('click', () => {
       tabFeedback.classList.add('active');
+      tabFeedback.setAttribute('aria-selected', 'true');
       tabLaporanKejadian.classList.remove('active');
+      tabLaporanKejadian.setAttribute('aria-selected', 'false');
       viewFeedback.classList.remove('d-none');
       viewLaporanKejadian.classList.add('d-none');
     });

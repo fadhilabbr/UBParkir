@@ -10,6 +10,28 @@ document.addEventListener('DOMContentLoaded', () => {
   const formKendaraan = document.getElementById('formKendaraan');
   const saveSuccessAlert = document.getElementById('saveSuccessAlert');
   const btnSaveVehicle = document.getElementById('btnSaveVehicle');
+  const previewVehicleType = document.getElementById('previewVehicleType');
+  const previewVehiclePlat = document.getElementById('previewVehiclePlat');
+  const previewVehicleModel = document.getElementById('previewVehicleModel');
+  const previewVehicleColor = document.getElementById('previewVehicleColor');
+
+  function updateVehiclePreview() {
+    if (previewVehicleType && inputJenisKendaraan) {
+      previewVehicleType.textContent = inputJenisKendaraan.value || 'Motor';
+    }
+    if (previewVehiclePlat && inputNomorPlat) {
+      const plat = inputNomorPlat.value.trim().toUpperCase();
+      previewVehiclePlat.textContent = plat || 'Belum diisi';
+    }
+    if (previewVehicleModel && inputMerekModel) {
+      const model = inputMerekModel.value.trim();
+      previewVehicleModel.textContent = model || '-';
+    }
+    if (previewVehicleColor && inputWarnaKendaraan) {
+      const warna = inputWarnaKendaraan.value.trim();
+      previewVehicleColor.textContent = warna || '-';
+    }
+  }
 
   function setVehicleType(jenis) {
     if (!btnTypeMotor || !btnTypeMobil || !inputJenisKendaraan) return;
@@ -19,12 +41,19 @@ document.addEventListener('DOMContentLoaded', () => {
     inputJenisKendaraan.value = isMobil ? 'Mobil' : 'Motor';
     if (inputNomorPlat) inputNomorPlat.placeholder = isMobil ? 'Contoh: N 1234 ABC' : 'Contoh: N 1234 AB';
     if (inputMerekModel) inputMerekModel.placeholder = isMobil ? 'Contoh: Toyota Yaris' : 'Contoh: Honda Beat';
+    updateVehiclePreview();
   }
 
   if (btnTypeMotor && btnTypeMobil) {
     btnTypeMotor.addEventListener('click', () => setVehicleType('Motor'));
     btnTypeMobil.addEventListener('click', () => setVehicleType('Mobil'));
   }
+
+  [inputNomorPlat, inputMerekModel, inputWarnaKendaraan].forEach((input) => {
+    if (input) {
+      input.addEventListener('input', updateVehiclePreview);
+    }
+  });
 
   try {
     const rawVehicle = localStorage.getItem(VEHICLE_STORAGE_KEY);
@@ -39,6 +68,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   } catch (e) {}
+
+  updateVehiclePreview();
 
   if (formKendaraan) {
     formKendaraan.addEventListener('submit', (e) => {

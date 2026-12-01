@@ -1,0 +1,18 @@
+.prediksi-header-lead,
+.prediksi-header-copy,
+.prediksi-summary-label {
+  min-width: 0;
+}
+
+.prediksi-header-lead,
+.prediksi-header-copy {
+  flex: 1 1 auto;
+}
+
+@media (max-width: 767.98px) {
+  .prediksi-alt-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}

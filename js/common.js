@@ -8,6 +8,25 @@
       .replace(/'/g, '&#39;');
   }
 
+  function setSidebarOpen(isOpen, options = {}) {
+    const dashSidebar = document.getElementById('dashSidebar');
+    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+    const btnToggleSidebar = document.getElementById('btnToggleSidebar');
+
+    if (!dashSidebar || !sidebarBackdrop) return;
+
+    dashSidebar.classList.toggle('show', isOpen);
+    sidebarBackdrop.classList.toggle('show', isOpen);
+    document.body.classList.toggle('sidebar-open', isOpen);
+
+    if (btnToggleSidebar) {
+      btnToggleSidebar.setAttribute('aria-expanded', String(isOpen));
+      if (!isOpen && options.restoreFocus) {
+        btnToggleSidebar.focus();
+      }
+    }
+  }
+
   function bindSidebarToggle() {
     const btnToggleSidebar = document.getElementById('btnToggleSidebar');
     const dashSidebar = document.getElementById('dashSidebar');
@@ -18,18 +37,25 @@
     if (btnToggleSidebar && !btnToggleSidebar.dataset.sidebarBound) {
       btnToggleSidebar.dataset.sidebarBound = 'true';
       btnToggleSidebar.addEventListener('click', () => {
-        const isOpen = dashSidebar.classList.toggle('show');
-        sidebarBackdrop.classList.toggle('show', isOpen);
-        btnToggleSidebar.setAttribute('aria-expanded', String(isOpen));
+        setSidebarOpen(!dashSidebar.classList.contains('show'));
       });
     }
 
     if (!sidebarBackdrop.dataset.sidebarBound) {
       sidebarBackdrop.dataset.sidebarBound = 'true';
       sidebarBackdrop.addEventListener('click', () => {
-        dashSidebar.classList.remove('show');
-        sidebarBackdrop.classList.remove('show');
-        if (btnToggleSidebar) btnToggleSidebar.setAttribute('aria-expanded', 'false');
+        setSidebarOpen(false);
+      });
+    }
+
+    if (!dashSidebar.dataset.sidebarNavCloseBound) {
+      dashSidebar.dataset.sidebarNavCloseBound = 'true';
+      dashSidebar.addEventListener('click', (e) => {
+        if (!dashSidebar.classList.contains('show')) return;
+        const navTrigger = e.target.closest('a.sidebar-nav-link, a.sidebar-login-cta');
+        if (navTrigger) {
+          setSidebarOpen(false);
+        }
       });
     }
 
@@ -37,14 +63,25 @@
       document.body.dataset.sidebarEscBound = 'true';
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && dashSidebar.classList.contains('show')) {
-          dashSidebar.classList.remove('show');
-          sidebarBackdrop.classList.remove('show');
-          if (btnToggleSidebar) {
-            btnToggleSidebar.setAttribute('aria-expanded', 'false');
-            btnToggleSidebar.focus();
-          }
+          setSidebarOpen(false, { restoreFocus: true });
         }
       });
+    }
+
+    if (!document.body.dataset.sidebarResizeBound) {
+      document.body.dataset.sidebarResizeBound = 'true';
+      const desktopMq = window.matchMedia('(min-width: 992px)');
+      const handleDesktopChange = (matches) => {
+        if (matches && dashSidebar.classList.contains('show')) {
+          setSidebarOpen(false);
+        }
+      };
+
+      if (typeof desktopMq.addEventListener === 'function') {
+        desktopMq.addEventListener('change', (e) => handleDesktopChange(e.matches));
+      } else {
+        window.addEventListener('resize', () => handleDesktopChange(window.innerWidth >= 992));
+      }
     }
   }
 
@@ -146,16 +183,16 @@
     modalEl.innerHTML = `
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content ub-modal-card">
-          <div class="modal-header border-0 pb-0 pt-4 px-4">
-            <div>
+          <div class="modal-header border-0 align-items-start gap-2">
+            <div class="min-w-0 flex-grow-1">
               <div class="meta-kicker">Rekomendasi terdekat</div>
               <h5 class="modal-title section-title mb-0" id="modalAlternatifTitle">Alternatif Parkir</h5>
             </div>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            <button type="button" class="btn-close flex-shrink-0" data-bs-dismiss="modal" aria-label="Tutup"></button>
           </div>
-          <div class="modal-body px-4 py-3" id="modalAlternatifBody"></div>
-          <div class="modal-footer border-0 px-4 pb-4 pt-1 d-flex justify-content-between">
-            <a href="alternatif.html" class="ub-link-accent">Lihat halaman alternatif</a>
+          <div class="modal-body" id="modalAlternatifBody"></div>
+          <div class="modal-footer border-0 d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <a href="alternatif.html" class="ub-link-accent py-2 d-inline-flex align-items-center">Lihat halaman alternatif</a>
             <button type="button" class="btn btn-light rounded-3 px-3 py-2 fw-semibold text-secondary" data-bs-dismiss="modal">Tutup</button>
           </div>
         </div>
@@ -207,12 +244,12 @@
         `;
       } else {
         bodyEl.innerHTML = alternatives.map((alt) => `
-          <div class="ub-card ub-card--padded d-flex align-items-center justify-content-between gap-3 mb-2">
-            <div>
+          <div class="ub-card ub-card--padded ub-modal-alt-item d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <div class="ub-modal-alt-info flex-grow-1">
               <div class="fw-bold text-dark small">${escapeHtml(alt.name)}</div>
               <div class="meta-caption"><span class="font-mono-data">${escapeHtml(alt.jarak)}</span> · <span class="fw-semibold text-success"><span class="font-mono-data">${alt.sisa}</span> slot (${escapeHtml(alt.status)})</span></div>
             </div>
-            <button type="button" class="btn btn-primary btn-sm rounded-3 px-3 fw-semibold flex-shrink-0" data-quick-rute="${escapeHtml(alt.name)}">
+            <button type="button" class="btn btn-primary btn-sm rounded-3 px-3 fw-semibold flex-shrink-0 ub-modal-alt-btn" data-quick-rute="${escapeHtml(alt.name)}">
               Rute
             </button>
           </div>
