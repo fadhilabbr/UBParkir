@@ -92,6 +92,7 @@
           <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
             <h2 id="areaSectionTitle" class="section-title">Area pilihanmu</h2>
             <a href="pengaturan-dashboard.html" class="ub-link-accent dash-section-link" id="linkAturArea" data-sso-only="true" data-feature-name="Pengaturan Dashboard">Atur area (maks 3)</a>
+            <a href="area-parkir.html" class="ub-link-accent dash-section-link d-none" id="linkSemuaArea">Lihat semua area</a>
           </div>
 
           <div class="row g-3" id="favoriteCardsContainer">
@@ -163,11 +164,47 @@
             </div>
 
           </div>
+
+          <div id="guestFinderContainer" class="d-none">
+            <div class="ub-card ub-card--padded-lg mb-3">
+              <label for="guestFacultySearch" class="section-title d-block mb-1">Mau ke fakultas mana?</label>
+              <p class="meta-caption mb-3">Cari area parkir fakultas tujuanmu untuk langsung membuka detailnya di Area Parkir</p>
+
+              <form id="guestFacultySearchForm" class="guest-search-wrap" role="search">
+                <div class="d-flex flex-column flex-sm-row gap-2">
+                  <div class="ub-search flex-grow-1">
+                    <i class="bi bi-search ub-search-icon" aria-hidden="true"></i>
+                    <input
+                      type="search"
+                      id="guestFacultySearch"
+                      class="ub-search-input"
+                      placeholder="Ketik nama fakultas (mis. FILKOM, Teknik, FEB, FIA, Pertanian)..."
+                      aria-label="Mau ke fakultas mana?"
+                      aria-autocomplete="list"
+                      aria-controls="guestSearchDropdown"
+                      aria-expanded="false"
+                      autocomplete="off"
+                    >
+                    <button type="button" class="ub-search-clear d-none" id="guestFacultySearchClear" aria-label="Hapus pencarian">
+                      <i class="bi bi-x-lg" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                  <button type="submit" class="ub-btn-primary flex-shrink-0" id="btnGuestSearchSubmit">
+                    <span>Cari Area</span>
+                  </button>
+                </div>
+
+                <div id="guestSearchDropdown" class="guest-search-dropdown d-none" role="listbox" aria-label="Daftar area parkir fakultas"></div>
+              </form>
+            </div>
+
+            <div class="row g-3" id="guestHighlightCards"></div>
+          </div>
         </section>
 
         <section class="row g-3">
 
-          <div class="col-12 col-lg-8">
+          <div class="col-12 col-lg-8" id="prediksiSectionCol">
             <div class="ub-card ub-card--padded-lg h-100">
               <div class="d-flex align-items-start justify-content-between flex-wrap gap-2 mb-3">
                 <div class="dash-chart-heading">
@@ -254,10 +291,10 @@
             </div>
           </div>
 
-          <div class="col-12 col-lg-4">
+          <div class="col-12 col-lg-4" id="quickMenuCol">
             <div class="ub-surface-dark h-100 d-flex flex-column">
               <h3 class="section-title text-white mb-3">Menu cepat</h3>
-              <div class="d-flex flex-column gap-2 flex-grow-1 justify-content-center">
+              <div class="d-flex flex-column gap-2 flex-grow-1 justify-content-center" id="quickMenuList">
 
                 <a href="area-parkir.html" class="quick-menu-btn text-decoration-none">
                   <span>Semua area parkir UB</span>
@@ -269,7 +306,7 @@
                   <i class="bi bi-chevron-right ub-link-gold" aria-hidden="true"></i>
                 </a>
 
-                <a href="laporan.html" class="quick-menu-btn text-decoration-none" data-sso-only="true" data-feature-name="Laporan &amp; Feedback">
+                <a href="laporan.html" class="quick-menu-btn text-decoration-none">
                   <span>Laporkan kejadian</span>
                   <i class="bi bi-chevron-right ub-link-gold" aria-hidden="true"></i>
                 </a>
