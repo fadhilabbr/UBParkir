@@ -2,6 +2,8 @@
   const AREAS = {
     'Parkir FILKOM': {
       name: 'Parkir FILKOM',
+      keywords: 'filkom fakultas ilmu komputer',
+      inAreaPage: true,
       kapasitas: 150,
       sisa: 12,
       status: 'warning',
@@ -16,6 +18,8 @@
     },
     'Parkir Fakultas Teknik': {
       name: 'Parkir Fakultas Teknik',
+      keywords: 'fakultas teknik ft',
+      inAreaPage: true,
       kapasitas: 200,
       sisa: 64,
       status: 'lega',
@@ -27,6 +31,8 @@
     },
     'Parkir FEB': {
       name: 'Parkir FEB',
+      keywords: 'feb fakultas ekonomi bisnis',
+      inAreaPage: true,
       kapasitas: 120,
       sisa: 0,
       status: 'penuh',
@@ -41,6 +47,8 @@
     },
     'Parkir FIA': {
       name: 'Parkir FIA',
+      keywords: 'fia fakultas ilmu administrasi',
+      inAreaPage: true,
       kapasitas: 90,
       sisa: 38,
       status: 'lega',
@@ -52,6 +60,8 @@
     },
     'Parkir Fakultas Pertanian': {
       name: 'Parkir Fakultas Pertanian',
+      keywords: 'fakultas pertanian fp',
+      inAreaPage: true,
       kapasitas: 110,
       sisa: 5,
       status: 'warning',
@@ -66,6 +76,8 @@
     },
     'Parkir FIB': {
       name: 'Parkir FIB',
+      keywords: 'fib fakultas ilmu budaya',
+      inAreaPage: false,
       kapasitas: 80,
       sisa: 21,
       status: 'warning',

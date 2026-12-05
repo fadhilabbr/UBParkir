@@ -1,4 +1,78 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const isGuest = window.UBParkirAuth
+    ? window.UBParkirAuth.isGuest()
+    : (sessionStorage.getItem('ubparkir_role') !== 'sso' && sessionStorage.getItem('ubparkir_logged_in') !== 'true');
+
+  const guestHeaderActions = document.getElementById('guestHeaderActions');
+  if (isGuest && guestHeaderActions) {
+    guestHeaderActions.classList.remove('d-none');
+  }
+
+  const ssoUserName = !isGuest ? (sessionStorage.getItem('ubparkir_user') || 'Rifqi Fadhil Abrar') : '';
+
+  function setupIdentityToggle({ pillSelector, attrName, wrapId, inputId, noteId }) {
+    const pills = document.querySelectorAll(pillSelector);
+    const nameWrap = document.getElementById(wrapId);
+    const nameInput = document.getElementById(inputId);
+    const anonNote = document.getElementById(noteId);
+    let mode = 'named';
+
+    function applyMode(nextMode) {
+      mode = nextMode;
+      const isAnon = mode === 'anonymous';
+
+      pills.forEach((p) => {
+        p.classList.toggle('active', p.getAttribute(attrName) === mode);
+      });
+
+      if (nameWrap) nameWrap.classList.toggle('d-none', isAnon);
+      if (anonNote) anonNote.classList.toggle('d-none', !isAnon);
+      if (nameInput) {
+        nameInput.required = !isAnon;
+        if (!isAnon && ssoUserName && !nameInput.value.trim()) {
+          nameInput.value = ssoUserName;
+        }
+      }
+    }
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        applyMode(pill.getAttribute(attrName) || 'named');
+      });
+    });
+
+    applyMode('named');
+
+    return {
+      getIdentity() {
+        if (mode === 'anonymous') {
+          return { isAnon: true, label: 'Anonim' };
+        }
+        const raw = nameInput ? nameInput.value.trim() : '';
+        return { isAnon: false, label: raw || 'Tamu' };
+      },
+      syncAfterReset() {
+        applyMode(mode);
+      }
+    };
+  }
+
+  const reportIdentity = setupIdentityToggle({
+    pillSelector: '#viewLaporanKejadian .ub-pill[data-report-identity]',
+    attrName: 'data-report-identity',
+    wrapId: 'reportNameWrap',
+    inputId: 'inputNamaPelapor',
+    noteId: 'reportAnonNote'
+  });
+
+  const feedbackIdentity = setupIdentityToggle({
+    pillSelector: '#viewFeedback .ub-pill[data-feedback-identity]',
+    attrName: 'data-feedback-identity',
+    wrapId: 'feedbackNameWrap',
+    inputId: 'inputNamaFeedback',
+    noteId: 'feedbackAnonNote'
+  });
+
   const tabLaporanKejadian = document.getElementById('tabLaporanKejadian');
   const tabFeedback = document.getElementById('tabFeedback');
   const viewLaporanKejadian = document.getElementById('viewLaporanKejadian');
@@ -63,6 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
 
       const lokasi = document.getElementById('inputLokasiParkir').value.trim();
+      const identity = reportIdentity.getIdentity();
       const btnSubmit = document.getElementById('btnSubmitReport');
       const origText = btnSubmit.innerHTML;
 
@@ -77,11 +152,13 @@ document.addEventListener('DOMContentLoaded', () => {
         btnSubmit.innerHTML = origText;
 
         if (laporSuccessAlert) {
-          laporSuccessAlert.textContent = `Laporan ${selectedIncident} di ${lokasi} berhasil dikirim ke pos pengamanan UB. ID Tiket: #UBP-${Math.floor(1000 + Math.random() * 9000)}.`;
+          const identityText = identity.isAnon ? '(Anonim)' : `atas nama ${identity.label}`;
+          laporSuccessAlert.textContent = `Laporan ${selectedIncident} di ${lokasi} ${identityText} berhasil dikirim ke pos pengamanan UB. ID Tiket: #UBP-${Math.floor(1000 + Math.random() * 9000)}.`;
           laporSuccessAlert.classList.remove('d-none');
         }
 
         formLaporanKejadian.reset();
+        reportIdentity.syncAfterReset();
         if (labelFotoText) {
           labelFotoText.textContent = 'Tambah foto (opsional)';
         }
@@ -145,6 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (formFeedback) {
     formFeedback.addEventListener('submit', (e) => {
       e.preventDefault();
+      const identity = feedbackIdentity.getIdentity();
       const btnSubmit = document.getElementById('btnSubmitFeedback');
       const origText = btnSubmit.innerHTML;
 
@@ -159,10 +237,12 @@ document.addEventListener('DOMContentLoaded', () => {
         btnSubmit.innerHTML = origText;
 
         if (feedbackSuccessAlert) {
-          feedbackSuccessAlert.textContent = `Terima kasih, feedback Anda untuk topik "${selectedTopic}" dengan rating "${ratingTexts[currentRating] || 'Baik'}" telah dikirim.`;
+          const prefix = identity.isAnon ? 'Terima kasih, feedback anonim Anda' : `Terima kasih ${identity.label}, feedback Anda`;
+          feedbackSuccessAlert.textContent = `${prefix} untuk topik "${selectedTopic}" dengan rating "${ratingTexts[currentRating] || 'Baik'}" telah dikirim.`;
           feedbackSuccessAlert.classList.remove('d-none');
         }
         formFeedback.reset();
+        feedbackIdentity.syncAfterReset();
       }, 600);
     });
   }

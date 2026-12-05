@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/laporan.css">
 </head>
-<body data-requires-sso="true" data-feature-name="Laporan & Feedback">
+<body>
 
   <a href="#mainContent" class="skip-link">Lewati ke konten utama</a>
   <div class="dash-backdrop" id="sidebarBackdrop"></div>
@@ -70,14 +70,19 @@
 
     <main class="dash-content" id="mainContent">
 
-      <div class="d-flex align-items-center gap-3 mb-3">
+      <header class="d-flex align-items-center justify-content-between gap-2 flex-wrap mb-3">
+        <div class="d-flex align-items-center gap-3">
+          <button type="button" class="ub-mobile-menu-btn d-lg-none" id="btnToggleSidebar" aria-label="Buka Menu" aria-expanded="false">
+            <i class="bi bi-list fs-5" aria-hidden="true"></i>
+          </button>
 
-        <button type="button" class="ub-mobile-menu-btn d-lg-none" id="btnToggleSidebar" aria-label="Buka Menu" aria-expanded="false">
-          <i class="bi bi-list fs-5" aria-hidden="true"></i>
-        </button>
+          <h1 class="page-title mb-0 text-break">Laporan</h1>
+        </div>
 
-        <h1 class="page-title mb-0 text-break">Laporan</h1>
-      </div>
+        <div id="guestHeaderActions" class="d-none d-flex align-items-center gap-2 flex-wrap">
+          <span class="guest-pill-header"><i class="bi bi-person-badge" aria-hidden="true"></i>Mode Tamu</span>
+        </div>
+      </header>
 
       <div class="laporan-tab-bar" role="tablist">
         <button type="button" class="laporan-tab-btn active" id="tabLaporanKejadian" role="tab" aria-selected="true" aria-controls="viewLaporanKejadian">Laporan Kejadian</button>
@@ -102,6 +107,25 @@
 
                 <div class="d-flex flex-wrap gap-2">
                   <button type="button" class="ub-pill ub-pill--sm" data-category="Lainnya">Lainnya</button>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-bold text-dark small d-block mb-2">Identitas pelapor</label>
+                <div class="d-flex flex-wrap gap-2 mb-2" role="group" aria-label="Pilih identitas pelapor">
+                  <button type="button" class="ub-pill ub-pill--sm active" data-report-identity="named">
+                    <i class="bi bi-person me-1" aria-hidden="true"></i>Pakai Nama
+                  </button>
+                  <button type="button" class="ub-pill ub-pill--sm" data-report-identity="anonymous">
+                    <i class="bi bi-incognito me-1" aria-hidden="true"></i>Anonim
+                  </button>
+                </div>
+                <div id="reportNameWrap">
+                  <input type="text" class="ub-form-control" id="inputNamaPelapor" placeholder="Masukkan nama Anda (mis. Budi Santoso)" required>
+                </div>
+                <div id="reportAnonNote" class="laporan-anon-note d-none">
+                  <i class="bi bi-shield-check flex-shrink-0" aria-hidden="true"></i>
+                  <span>Laporan akan dikirim secara <strong>Anonim</strong> tanpa menampilkan nama Anda.</span>
                 </div>
               </div>
 
@@ -191,6 +215,25 @@
                   <button type="button" class="ub-pill ub-pill--sm" data-topic="Tampilan aplikasi">Tampilan aplikasi</button>
                   <button type="button" class="ub-pill ub-pill--sm" data-topic="Usul fitur">Usul fitur</button>
                   <button type="button" class="ub-pill ub-pill--sm" data-topic="Lainnya">Lainnya</button>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-bold text-dark small d-block mb-2">Identitas pengirim</label>
+                <div class="d-flex flex-wrap gap-2 mb-2" role="group" aria-label="Pilih identitas pengirim feedback">
+                  <button type="button" class="ub-pill ub-pill--sm active" data-feedback-identity="named">
+                    <i class="bi bi-person me-1" aria-hidden="true"></i>Pakai Nama
+                  </button>
+                  <button type="button" class="ub-pill ub-pill--sm" data-feedback-identity="anonymous">
+                    <i class="bi bi-incognito me-1" aria-hidden="true"></i>Anonim
+                  </button>
+                </div>
+                <div id="feedbackNameWrap">
+                  <input type="text" class="ub-form-control" id="inputNamaFeedback" placeholder="Masukkan nama Anda (mis. Budi Santoso)" required>
+                </div>
+                <div id="feedbackAnonNote" class="laporan-anon-note d-none">
+                  <i class="bi bi-shield-check flex-shrink-0" aria-hidden="true"></i>
+                  <span>Feedback akan dikirim secara <strong>Anonim</strong> tanpa menampilkan nama Anda.</span>
                 </div>
               </div>
 

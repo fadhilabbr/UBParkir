@@ -13,6 +13,11 @@
   overflow-wrap: break-word;
 }
 
+.area-card--focused {
+  border-color: var(--btn-blue);
+  box-shadow: 0 0 0 3px rgba(30, 91, 216, 0.14), var(--shadow-card-hover);
+}
+
 .filter-icon-label {
   width: 38px;
   height: 38px;

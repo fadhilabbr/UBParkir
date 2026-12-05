@@ -118,6 +118,24 @@
   text-align: center;
 }
 
+.laporan-anon-note {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 0.95rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.laporan-anon-note i {
+  color: var(--btn-blue);
+  font-size: 1rem;
+}
+
 @media (max-width: 767.98px) {
   .laporan-tab-bar {
     display: flex;

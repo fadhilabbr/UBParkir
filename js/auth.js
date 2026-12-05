@@ -5,7 +5,6 @@
   const DEFAULT_SSO_USER = 'Rifqi Fadhil Abrar';
 
   const RESTRICTED_NAV_MAP = {
-    'laporan.html': 'Laporan & Feedback',
     'profil.html': 'Profil Mahasiswa'
   };
 
@@ -246,8 +245,8 @@
             <span><strong>Pengaturan Dashboard</strong> area favorit &amp; aplikasi navigasi.</span>
           </div>
           <div class="guest-gate-item">
-            <i class="bi bi-flag text-primary mt-1 flex-shrink-0" aria-hidden="true"></i>
-            <span><strong>Laporan &amp; Feedback</strong> langsung ke pengelola.</span>
+            <i class="bi bi-compass text-primary mt-1 flex-shrink-0" aria-hidden="true"></i>
+            <span><strong>Opsi Navigasi</strong> aplikasi peta default untuk rute.</span>
           </div>
           <div class="guest-gate-item">
             <i class="bi bi-person text-primary mt-1 flex-shrink-0" aria-hidden="true"></i>

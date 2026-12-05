@@ -174,12 +174,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  function clearFocusedCards() {
+    areaCardCols.forEach((cardCol) => {
+      const card = cardCol.querySelector('.ub-card');
+      if (card) card.classList.remove('area-card--focused');
+    });
+  }
+
   function clearAreaSearch(shouldFocus = true) {
     searchQuery = '';
     if (areaSearchInput) {
       areaSearchInput.value = '';
       if (shouldFocus) areaSearchInput.focus();
     }
+    clearFocusedCards();
     applyAreaFilters();
   }
 
@@ -197,6 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (areaSearchInput) {
     areaSearchInput.addEventListener('input', () => {
       searchQuery = areaSearchInput.value;
+      clearFocusedCards();
       applyAreaFilters();
     });
 
@@ -222,11 +231,29 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const initialQuery = new URLSearchParams(window.location.search).get('q');
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialQuery = urlParams.get('q');
+  const focusParam = urlParams.get('focus');
+
   if (initialQuery && areaSearchInput) {
     areaSearchInput.value = initialQuery.trim();
     searchQuery = initialQuery.trim();
     applyAreaFilters();
+  }
+
+  if (focusParam) {
+    const targetName = focusParam.trim().toLowerCase();
+    const matchedCol = Array.from(areaCardCols).find((col) => {
+      const title = (col.querySelector('.section-title')?.textContent || '').trim().toLowerCase();
+      return title === targetName || title.includes(targetName);
+    });
+    if (matchedCol && !matchedCol.classList.contains('d-none')) {
+      const card = matchedCol.querySelector('.ub-card');
+      if (card) {
+        card.classList.add('area-card--focused');
+      }
+      matchedCol.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   }
 
   if (areaCardsContainer) {
